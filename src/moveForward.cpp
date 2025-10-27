@@ -1,4 +1,4 @@
-
+//moveForward.cpp
 #include <Arduino.h>
 #include <moveForward.h>
 #include <encoderUtils.h>
@@ -33,7 +33,7 @@ void setupMoveForward() {
 
 // Основная функция: проехать distance_m метров вперёд
 void moveForwardDistance(float distance_m) {
-  pulseCount = 0;
+
 
   unsigned long targetPulses = calculatePulsesDistance(distance_m);
 
@@ -45,8 +45,8 @@ void moveForwardDistance(float distance_m) {
   // Оба мотора вперёд
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
 
   while (pulseCount < targetPulses) {
     Serial.print("Текущий счётчик импульсов: ");
@@ -59,6 +59,6 @@ void moveForwardDistance(float distance_m) {
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
-  delay(5000);
+  delay(500);
   Serial.println("Движение завершено.");
 }

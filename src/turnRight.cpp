@@ -48,8 +48,8 @@ void turnRight(float angle) {
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
 
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
 
   // Крутим до достижения нужного количества импульсов
   while (pulseCount < targetPulses) {
@@ -63,6 +63,6 @@ void turnRight(float angle) {
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
-  delay(5000);
+  delay(500);
   Serial.println("Поворот завершён.");
 }

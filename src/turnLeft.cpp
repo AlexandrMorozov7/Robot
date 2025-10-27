@@ -45,8 +45,8 @@ void turnLeft(float angle) {
   Serial.println(targetPulses);
 
   // Запуск: левое колесо вперед, правое назад (разворот на месте)
-  digitalWrite(IN1, HIGH);
-  digitalWrite(IN2, LOW);
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
 
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
@@ -63,6 +63,6 @@ void turnLeft(float angle) {
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
-  delay(5000);
+  delay(500);
   Serial.println("Поворот завершён.");
 }

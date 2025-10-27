@@ -1,10 +1,11 @@
+//encoderUtils.cpp
 #include "encoderUtils.h"
 #include <Arduino.h>
 const float WHEEL_DIAMETER = 0.07;
 const float TRACK_WIDTH = 0.13;
 const int SLOTS = 20;
 volatile unsigned long pulseCount = 0;
-#define ENCODER_PIN 34
+#define ENCODER_PIN 4
 void IRAM_ATTR encoderISR() {
   pulseCount++;
 }

@@ -18,4 +18,25 @@ void setup() {
 
 void loop() {
 
+    
+    
+
+ moveForwardDistance(4);
+
+ turnLeft(90);
+
+ moveForwardDistance(2);
+
+
+ turnLeft(90);
+
+
+ moveForwardDistance(4);
+
+ turnRight(90);
+
+ moveForwardDistance(2);
+
+ turnRight(90);
+
 }
