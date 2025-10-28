@@ -3,6 +3,8 @@
 #include <turnLeft.h>
 #include <moveForward.h>
 #include <encoderUtils.h>
+#include <mpuUtils.h>
+
 
 void setup() {
   setupEncoders();
@@ -14,6 +16,8 @@ void setup() {
   setupTurnRight();
   
   setupTurnLeft();
+
+  setupMPU();
 }
 
 void loop() {

@@ -2,6 +2,7 @@
 #include <Arduino.h>
 #include <turnRight.h>
 #include <encoderUtils.h>
+#include <mpuUtils.h>
 // Задаём распиновку L298N
 #define IN1 12
 #define IN2 14
@@ -37,6 +38,9 @@ void setupTurnRight() {
 void turnRight(float angle) {
   pulseCountRight = 0;  // сбросить счётчик
   pulseCountLeft = 0;
+
+  float startYaw = getYawAngle();
+
   unsigned long targetPulses = calculatePulsesAngle(angle);
 
   Serial.print("Поворот на: ");
@@ -51,13 +55,27 @@ void turnRight(float angle) {
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
 
-  // Крутим до достижения нужного количества импульсов
-  while (((pulseCountRight + pulseCountLeft)/2) < targetPulses) {
-    Serial.print("Текущий счётчик импульсов: ");
-    Serial.println("Левый "+ pulseCountLeft);
-    Serial.println("Правый " + pulseCountRight);
+  while (true) {
+    float currentYaw = getYawAngle();
+    float passedYaw = currentYaw - startYaw;
+    if (passedYaw < 0) passedYaw += 360; // Если переполнили угол
+
+    
+    if(passedYaw >= angle || ((pulseCountRight + pulseCountLeft)/2) >= targetPulses){
+
+      break;
+    }
     delay(10);
   }
+
+
+
+
+
+
+
+
+  
 
   // Стоп моторы
   digitalWrite(IN1, LOW);

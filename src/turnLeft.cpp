@@ -2,20 +2,13 @@
 #include <Arduino.h>
 #include <turnLeft.h>
 #include <encoderUtils.h>
-// Задаём распиновку L298N
+#include <mpuUtils.h>
+
+
 #define IN1 12
 #define IN2 14
 #define IN3 27
 #define IN4 26
-
-// Пин подключения оптопары H2010
-
-
-// Физические параметры — если изменятся, только здесь
-const float WHEEL_DIAMETER = 0.07; // диаметр колеса (метры)
-const float TRACK_WIDTH = 0.13;     // база между колесами (метры)
-const int SLOTS = 20;               // количество прорезей/импульсов на 1 оборот
-
 
 
 
@@ -37,8 +30,11 @@ void setupTurnLeft() {
 void turnLeft(float angle) {
   pulseCountLeft = 0;  
   pulseCountRight = 0;
+
   unsigned long targetPulses = calculatePulsesAngle(angle);
 
+  float startYaw = getYawAngle();
+  
   Serial.print("Поворот на: ");
   Serial.print(angle);
   Serial.print(" градусов, импульсов для прохождения: ");
@@ -50,11 +46,17 @@ void turnLeft(float angle) {
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
 
-  // Крутим до достижения нужного количества импульсов
-  while (((pulseCountLeft + pulseCountRight)/2)  < targetPulses) {
-    Serial.print("Текущий счётчик импульсов: ");
-    Serial.println("Левый " + pulseCountLeft);
-    Serial.println("Правый " + pulseCountRight);
+  
+  while (true) {
+    float currentYaw = getYawAngle();
+    float passedYaw = currentYaw - startYaw;
+    if (passedYaw < 0) passedYaw += 360; // Если переполнили угол
+
+    
+    if(passedYaw >= angle || ((pulseCountRight + pulseCountLeft)/2) >= targetPulses){
+
+      break;
+    }
     delay(10);
   }
 
