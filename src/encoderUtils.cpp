@@ -4,15 +4,23 @@
 const float WHEEL_DIAMETER = 0.07;
 const float TRACK_WIDTH = 0.13;
 const int SLOTS = 20;
-volatile unsigned long pulseCount = 0;
-#define ENCODER_PIN 4
-void IRAM_ATTR encoderISR() {
-  pulseCount++;
+volatile unsigned long pulseCountLeft = 0;
+volatile unsigned long pulseCountRight = 0;
+#define ENCODER_PIN_LEFT 4
+#define ENCODER_PIN_RIGHT 34
+void IRAM_ATTR encoderISR_Left() {
+  pulseCountLeft++;
 }
 
-void setupEncoder() {
-  pinMode(ENCODER_PIN, INPUT);
-  attachInterrupt(digitalPinToInterrupt(ENCODER_PIN), encoderISR, RISING);
+void IRAM_ATTR encoderISR_Right() {
+  pulseCountRight++;
+}
+
+void setupEncoders() {
+  pinMode(ENCODER_PIN_LEFT, INPUT);
+  pinMode(ENCODER_PIN_RIGHT, INPUT);
+  attachInterrupt(digitalPinToInterrupt(ENCODER_PIN_LEFT), encoderISR_Left, RISING);
+  attachInterrupt(digitalPinToInterrupt(ENCODER_PIN_RIGHT), encoderISR_Right, RISING);
   Serial.begin(115200);
 }
 

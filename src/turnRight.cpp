@@ -9,7 +9,7 @@
 #define IN4 26
 
 // Пин подключения оптопары H2010
-#define ENCODER_PIN 4
+
 
 // Физические параметры — если изменятся, только здесь
 const float WHEEL_DIAMETER = 0.07; // диаметр колеса (метры)
@@ -25,7 +25,7 @@ void setupTurnRight() {
   pinMode(IN2, OUTPUT);
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
-  pinMode(ENCODER_PIN, INPUT);
+
 
 
 
@@ -35,8 +35,8 @@ void setupTurnRight() {
 
 // Главная функция поворота (вызвать в main.cpp: turnRight(angle);)
 void turnRight(float angle) {
-  pulseCount = 0;  // сбросить счётчик
-
+  pulseCountRight = 0;  // сбросить счётчик
+  pulseCountLeft = 0;
   unsigned long targetPulses = calculatePulsesAngle(angle);
 
   Serial.print("Поворот на: ");
@@ -52,9 +52,10 @@ void turnRight(float angle) {
   digitalWrite(IN4, HIGH);
 
   // Крутим до достижения нужного количества импульсов
-  while (pulseCount < targetPulses) {
+  while (((pulseCountRight + pulseCountLeft)/2) < targetPulses) {
     Serial.print("Текущий счётчик импульсов: ");
-    Serial.println(pulseCount);
+    Serial.println("Левый "+ pulseCountLeft);
+    Serial.println("Правый " + pulseCountRight);
     delay(10);
   }
 

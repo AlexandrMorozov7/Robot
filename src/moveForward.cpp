@@ -8,11 +8,7 @@
 #define IN3 27
 #define IN4 26
 
-// Пин энкодера
-#define ENCODER_PIN 4
 
-const float WHEEL_DIAMETER = 0.07; // метры
-const int SLOTS = 20;              // количество отверстий (импульсов на один оборот)
 
 
 
@@ -22,7 +18,7 @@ void setupMoveForward() {
   pinMode(IN2, OUTPUT);
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
-  pinMode(ENCODER_PIN, INPUT);
+
 
 
   Serial.begin(115200);
@@ -33,7 +29,8 @@ void setupMoveForward() {
 
 // Основная функция: проехать distance_m метров вперёд
 void moveForwardDistance(float distance_m) {
-
+  pulseCountLeft = 0;
+  pulseCountRight = 0;
 
   unsigned long targetPulses = calculatePulsesDistance(distance_m);
 
@@ -48,9 +45,10 @@ void moveForwardDistance(float distance_m) {
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
 
-  while (pulseCount < targetPulses) {
+  while (((pulseCountLeft + pulseCountRight)/2) < targetPulses) {
     Serial.print("Текущий счётчик импульсов: ");
-    Serial.println(pulseCount);
+    Serial.println("Левый "+ pulseCountLeft );
+    Serial.println("Правый " + pulseCountRight);
     delay(10);
   }
 

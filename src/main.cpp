@@ -5,7 +5,7 @@
 #include <encoderUtils.h>
 
 void setup() {
-  setupEncoder();
+  setupEncoders();
 
 
   setupMoveForward();
