@@ -2,13 +2,15 @@
 #include <Arduino.h>
 #include <moveForward.h>
 #include <encoderUtils.h>
+#include <speedControl.h>
 // Пины моторов
 #define IN1 12
 #define IN2 14
 #define IN3 27
 #define IN4 26
 
-
+#define ENA 23
+#define ENB 22
 
 
 
@@ -19,6 +21,7 @@ void setupMoveForward() {
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
 
+  speedControlInit(190, 190, ENA, ENB);
 
 
   Serial.begin(115200);
@@ -46,6 +49,9 @@ void moveForwardDistance(float distance_m) {
   digitalWrite(IN4, HIGH);
 
   while (((pulseCountLeft + pulseCountRight)/2) < targetPulses) {
+    updateSpeeds();
+    adjustSpeeds();
+
     Serial.print("Текущий счётчик импульсов: ");
     Serial.println("Левый "+ pulseCountLeft );
     Serial.println("Правый " + pulseCountRight);
@@ -57,6 +63,7 @@ void moveForwardDistance(float distance_m) {
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
-  delay(500);
+  setTargetPWM(0, 0);
+  delay(3000);
   Serial.println("Движение завершено.");
 }
