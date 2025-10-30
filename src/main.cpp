@@ -21,22 +21,22 @@ void loop() {
     
     
 
- moveForwardDistance(4);
-
- turnLeft(90);
-
  moveForwardDistance(2);
 
+//  turnLeft(90);
 
- turnLeft(90);
+//  moveForwardDistance(0.6);
 
 
- moveForwardDistance(4);
+//  turnLeft(90);
 
- turnRight(90);
 
- moveForwardDistance(2);
+//  moveForwardDistance(2);
 
- turnRight(90);
+//  turnRight(90);
+
+//  moveForwardDistance(0.6);
+
+ //turnRight(60);
 
 }

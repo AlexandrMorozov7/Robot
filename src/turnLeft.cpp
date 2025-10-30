@@ -11,10 +11,6 @@
 // Пин подключения оптопары H2010
 
 
-// Физические параметры — если изменятся, только здесь
-const float WHEEL_DIAMETER = 0.07; // диаметр колеса (метры)
-const float TRACK_WIDTH = 0.13;     // база между колесами (метры)
-const int SLOTS = 20;               // количество прорезей/импульсов на 1 оборот
 
 
 
@@ -44,8 +40,8 @@ void turnLeft(float angle) {
   Serial.print(" градусов, импульсов для прохождения: ");
   Serial.println(targetPulses);
 
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, HIGH);
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
 
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
@@ -63,6 +59,6 @@ void turnLeft(float angle) {
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
-  delay(500);
+  delay(3000);
   Serial.println("Поворот завершён.");
 }
