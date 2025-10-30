@@ -48,12 +48,38 @@ void updateSpeeds() {
 }
 
 void adjustSpeeds() {
+  // float error = speedLeft - speedRight;
+  // int correction = error * 7; // коэффициент P-регулирования
+  // pwmLeft -= correction;
+  // pwmRight += correction;
+  // pwmLeft = constrain(pwmLeft, PWM_MIN, PWM_MAX);
+  // pwmRight = constrain(pwmRight, PWM_MIN, PWM_MAX);
+  // analogWrite(ENA, pwmLeft);
+  // analogWrite(ENB, pwmRight);
   float error = speedLeft - speedRight;
-  int correction = error * 4; // коэффициент P-регулирования
+  static float prevError = 0;
+  static float integral = 0;
+
+  float Kp = 6;
+  float Ki = 0.3;
+  float Kd = 3;
+
+  integral += error;
+  integral = constrain(integral, -100, 100); // полезно ограничить интеграл
+
+  float derivative = error - prevError;
+
+  int correction = Kp * error + Ki * integral + Kd * derivative;
+  correction = constrain(correction, -40, 40); // не слишком резко
+
   pwmLeft -= correction;
   pwmRight += correction;
+
   pwmLeft = constrain(pwmLeft, PWM_MIN, PWM_MAX);
   pwmRight = constrain(pwmRight, PWM_MIN, PWM_MAX);
-  analogWrite(ENA, pwmLeft);
-  analogWrite(ENB, pwmRight);
+
+  prevError = error;
+
+
+
 }

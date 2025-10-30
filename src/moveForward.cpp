@@ -45,8 +45,8 @@ void moveForwardDistance(float distance_m) {
   // Оба мотора вперёд
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
 
   while (((pulseCountLeft + pulseCountRight)/2) < targetPulses) {
     updateSpeeds();
@@ -64,6 +64,6 @@ void moveForwardDistance(float distance_m) {
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
   setTargetPWM(0, 0);
-  delay(3000);
+  delay(5000);
   Serial.println("Движение завершено.");
 }
