@@ -15,13 +15,16 @@ void setup() {
   setupTurnRight();
   
   setupTurnLeft();
+
+
+
+  
+  calibrateMotors();delay(1000);
 }
 
 void loop() {
-
-    adjustSpeeds();
-    updateSpeeds();
     
+
 
  moveForwardDistance(1);
 

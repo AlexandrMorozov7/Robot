@@ -3,6 +3,7 @@
 #include <moveForward.h>
 #include <encoderUtils.h>
 #include <speedControl.h>
+
 // Пины моторов
 #define IN1 12
 #define IN2 14
@@ -34,36 +35,55 @@ void setupMoveForward() {
 void moveForwardDistance(float distance_m) {
   pulseCountLeft = 0;
   pulseCountRight = 0;
-
+  
+  // Калибруем моторы перед движением
+  calibrateMotors();
+  
   unsigned long targetPulses = calculatePulsesDistance(distance_m);
-
-  Serial.print("Заданное расстояние: ");
-  Serial.print(distance_m);
-  Serial.print(" м, импульсов для прохождения: ");
+  
+  Serial.print("Target pulses: ");
   Serial.println(targetPulses);
-
+  
+  // Устанавливаем начальные PWM значения
+  setTargetPWM(100, 100);
+  
   // Оба мотора вперёд
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
-
-  while (((pulseCountLeft + pulseCountRight)/2) < targetPulses) {
+  
+  unsigned long lastPrint = 0;
+  unsigned long avgPulses = 0;
+  
+  do {
     updateSpeeds();
     adjustSpeeds();
-
-    Serial.print("Текущий счётчик импульсов: ");
-    Serial.println("Левый "+ pulseCountLeft );
-    Serial.println("Правый " + pulseCountRight);
-    delay(500);
+    
+    // Используем среднее значение импульсов
+    avgPulses = (pulseCountLeft + pulseCountRight) / 2;
+    
+    // Редкий вывод для отладки
+    if (millis() - lastPrint > 200) {
+      Serial.print("Avg pulses: ");
+      Serial.println(avgPulses);
+      lastPrint = millis();
+    }
+    
+    delay(10); // Небольшая задержка для стабильности
+    
+  } while (avgPulses < targetPulses);
+  
+  // Плавная остановка
+  for (int i = max(pwmLeft, pwmRight); i >= 0; i -= 5) {
+    setTargetPWM(i, i);
+    delay(50);
   }
-
-  // Остановить моторы
+  
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, LOW);
-  setTargetPWM(0, 0);
-  delay(5000);
-  Serial.println("Движение завершено.");
+  
+  Serial.println("Movement completed.");
 }

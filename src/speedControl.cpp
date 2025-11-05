@@ -37,50 +37,95 @@ void setTargetPWM(int left, int right) {
 }
 
 void updateSpeeds() {
+  static float filteredLeft = 0, filteredRight = 0;
+  const float filterFactor = 0.3;
+  
   unsigned long now = millis();
   if (now - lastTime >= 50) {
-    speedLeft = (pulseCountLeft - lastLeft) / ((now - lastTime) / 1000.0); // имп./сек
-    speedRight = (pulseCountRight - lastRight) / ((now - lastTime) / 1000.0);
+    float instantLeft = (pulseCountLeft - lastLeft) / ((now - lastTime) / 1000.0);
+    float instantRight = (pulseCountRight - lastRight) / ((now - lastTime) / 1000.0);
+    
+    // Фильтр низких частот
+    filteredLeft = filteredLeft * (1-filterFactor) + instantLeft * filterFactor;
+    filteredRight = filteredRight * (1-filterFactor) + instantRight * filterFactor;
+    
+    speedLeft = filteredLeft;
+    speedRight = filteredRight;
+    
     lastLeft = pulseCountLeft;
     lastRight = pulseCountRight;
     lastTime = now;
   }
 }
 
+float speedCorrectionFactor = 1.0;
+
+void calibrateMotors() {
+  // Дать команду двигаться прямо 2 секунды
+  setTargetPWM(100, 100);
+  unsigned long startTime = millis();
+  
+  while (millis() - startTime < 2000) {
+    updateSpeeds();
+    delay(50);
+  }
+  
+  // Вычислить коррекцию
+  if (speedRight != 0) {
+    speedCorrectionFactor = speedLeft / speedRight;
+  }
+  
+  Serial.print("Correction factor: ");
+  Serial.println(speedCorrectionFactor);
+}
 void adjustSpeeds() {
-  // float error = speedLeft - speedRight;
-  // int correction = error * 7; // коэффициент P-регулирования
-  // pwmLeft -= correction;
-  // pwmRight += correction;
-  // pwmLeft = constrain(pwmLeft, PWM_MIN, PWM_MAX);
-  // pwmRight = constrain(pwmRight, PWM_MIN, PWM_MAX);
-  // analogWrite(ENA, pwmLeft);
-  // analogWrite(ENB, pwmRight);
-  float error = speedLeft - speedRight;
   static float prevError = 0;
   static float integral = 0;
-
-  float Kp = 6;
-  float Ki = 0.3;
-  float Kd = 2;
-
+  
+  updateSpeeds(); // Обновляем скорости перед регулировкой
+  
+  // Целевая скорость - средняя от текущих скоростей
+  float targetSpeed = (speedLeft + speedRight) / 2.0;
+  
+  // Ошибка - разность скоростей
+  float error = speedLeft - speedRight;
+  
+  // Применяем калибровочный коэффициент
+  error *= speedCorrectionFactor;
+  
+  // PID коэффициенты (требуют настройки)
+  float Kp = 8.0;   // Пропорциональный
+  float Ki = 0;   // Интегральный  
+  float Kd = 0;   // Дифференциальный
+  
   integral += error;
-  integral = constrain(integral, -100, 100); // полезно ограничить интеграл
-
+  integral = constrain(integral, -50, 50); // Антивиндовп
+  
   float derivative = error - prevError;
-
+  
   int correction = Kp * error + Ki * integral + Kd * derivative;
-  correction = constrain(correction, -30, 30); // не слишком резко
-
-  pwmLeft -= correction;
-  pwmRight += correction;
-
+  correction = constrain(correction, -20, 20);
+  
+  // Применяем коррекцию
+  int basePWM = 100; // Базовое значение PWM
+  pwmLeft = basePWM - correction;
+  pwmRight = basePWM + correction;
+  
   pwmLeft = constrain(pwmLeft, PWM_MIN, PWM_MAX);
   pwmRight = constrain(pwmRight, PWM_MIN, PWM_MAX);
-
+  
   prevError = error;
-
+  
   analogWrite(ENA, pwmLeft);
   analogWrite(ENB, pwmRight);
-
+  
+  // Отладочная информация
+  Serial.print("L:");
+  Serial.print(speedLeft);
+  Serial.print(" R:");
+  Serial.print(speedRight);
+  Serial.print(" PWM L:");
+  Serial.print(pwmLeft);
+  Serial.print(" R:");
+  Serial.println(pwmRight);
 }
