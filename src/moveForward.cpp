@@ -21,7 +21,7 @@ void setupMoveForward() {
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
 
-  speedControlInit(190, 190, ENA, ENB);
+  speedControlInit(100, 100, ENA, ENB);
 
 
   Serial.begin(115200);
@@ -55,7 +55,7 @@ void moveForwardDistance(float distance_m) {
     Serial.print("Текущий счётчик импульсов: ");
     Serial.println("Левый "+ pulseCountLeft );
     Serial.println("Правый " + pulseCountRight);
-    delay(10);
+    delay(500);
   }
 
   // Остановить моторы

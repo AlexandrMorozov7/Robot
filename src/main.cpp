@@ -3,6 +3,7 @@
 #include <turnLeft.h>
 #include <moveForward.h>
 #include <encoderUtils.h>
+#include <speedControl.h>
 
 void setup() {
   setupEncoders();
@@ -18,10 +19,11 @@ void setup() {
 
 void loop() {
 
-    
+    adjustSpeeds();
+    updateSpeeds();
     
 
- moveForwardDistance(2);
+ moveForwardDistance(1);
 
 //  turnLeft(90);
 
