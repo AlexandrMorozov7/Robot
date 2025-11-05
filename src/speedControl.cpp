@@ -5,10 +5,10 @@
 // Пины PWM
 static int ENA, ENB;
 
-int pwmLeft = 190;
-int pwmRight = 190;
-const int PWM_MIN = 120;
-const int PWM_MAX = 255;
+int pwmLeft = 90;
+int pwmRight = 90;
+const int PWM_MIN = 80;
+const int PWM_MAX = 120;
 
 float speedLeft = 0;
 float speedRight = 0;
@@ -60,7 +60,7 @@ void adjustSpeeds() {
   static float prevError = 0;
   static float integral = 0;
 
-  float Kp = 6;
+  float Kp = 7;
   float Ki = 0.3;
   float Kd = 3;
 
@@ -70,7 +70,7 @@ void adjustSpeeds() {
   float derivative = error - prevError;
 
   int correction = Kp * error + Ki * integral + Kd * derivative;
-  correction = constrain(correction, -40, 40); // не слишком резко
+  correction = constrain(correction, -30, 30); // не слишком резко
 
   pwmLeft -= correction;
   pwmRight += correction;
@@ -80,6 +80,7 @@ void adjustSpeeds() {
 
   prevError = error;
 
-
+  analogWrite(ENA, pwmLeft);
+  analogWrite(ENB, pwmRight);
 
 }
