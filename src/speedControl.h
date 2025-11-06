@@ -8,6 +8,8 @@ void calibrateMotors();
 
 extern float speedCorrectionFactor;
 
+extern int ENA;
+extern int ENB;
 extern int pwmLeft;
 extern int pwmRight;
 extern float speedLeft;

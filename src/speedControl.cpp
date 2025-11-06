@@ -3,12 +3,12 @@
 #include "encoderUtils.h" // для pulseCountLeft, pulseCountRight
 
 // Пины PWM
-static int ENA, ENB;
+int ENA, ENB;
 
 int pwmLeft = 55;
 int pwmRight = 55;
-const int PWM_MIN = 71;
-const int PWM_MAX = 71;
+const int PWM_MIN = 90;
+const int PWM_MAX = 90;
 
 float speedLeft = 0;
 float speedRight = 0;

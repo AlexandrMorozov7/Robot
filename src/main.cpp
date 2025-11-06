@@ -34,10 +34,12 @@ void loop() {
     // }
 
    
-    moveForwardDistance(0.5);
+    // moveForwardDistance(0.5);
 
-//  turnLeft(90);
+    // turnLeft(90);
 
+    turnRight(360);
+    delay(500);
 //  moveForwardDistance(2);
 
 
