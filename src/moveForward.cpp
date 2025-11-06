@@ -86,4 +86,6 @@ void moveForwardDistance(float distance_m) {
   digitalWrite(IN4, LOW);
   
   Serial.println("Movement completed.");
+
+  delay(3000);
 }

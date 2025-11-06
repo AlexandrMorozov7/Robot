@@ -5,10 +5,10 @@
 // Пины PWM
 static int ENA, ENB;
 
-int pwmLeft = 90;
-int pwmRight = 90;
-const int PWM_MIN = 80;
-const int PWM_MAX = 120;
+int pwmLeft = 55;
+int pwmRight = 55;
+const int PWM_MIN = 71;
+const int PWM_MAX = 71;
 
 float speedLeft = 0;
 float speedRight = 0;
@@ -96,7 +96,7 @@ void adjustSpeeds() {
   // PID коэффициенты (требуют настройки)
   float Kp = 8.0;   // Пропорциональный
   float Ki = 0;   // Интегральный  
-  float Kd = 0;   // Дифференциальный
+  float Kd = 0.8;   // Дифференциальный
   
   integral += error;
   integral = constrain(integral, -50, 50); // Антивиндовп
@@ -126,6 +126,6 @@ void adjustSpeeds() {
   Serial.print(speedRight);
   Serial.print(" PWM L:");
   Serial.print(pwmLeft);
-  Serial.print(" R:");
+  Serial.print(" PWM R:");
   Serial.println(pwmRight);
 }

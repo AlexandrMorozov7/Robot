@@ -1,7 +1,7 @@
 //encoderUtils.cpp
 #include "encoderUtils.h"
 #include <Arduino.h>
-const float WHEEL_DIAMETER = 0.04;
+const float WHEEL_DIAMETER = 0.02;
 const float TRACK_WIDTH = 0.13;
 const int SLOTS = 20;
 volatile unsigned long pulseCountLeft = 0;

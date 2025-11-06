@@ -16,17 +16,25 @@ void setup() {
   
   setupTurnLeft();
 
-
+  
+calibrateMotors();
+delay(1000);
+Serial.begin(115200);
 
   
-  calibrateMotors();delay(1000);
+
 }
 
 void loop() {
-    
+    // bool calibrated = false;
+    // if(!calibrated){
+    //   calibrateMotors();delay(1000);
+      
+    //   calibrated = true;
+    // }
 
-
- moveForwardDistance(1);
+   
+    moveForwardDistance(0.5);
 
 //  turnLeft(90);
 
