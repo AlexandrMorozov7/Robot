@@ -45,14 +45,14 @@ void turnRight(float angle) {
   Serial.println(targetPulses);
 
   // Запуск: левое колесо вперед, правое назад (разворот на месте)
-  digitalWrite(IN1, HIGH);
-  digitalWrite(IN2, LOW);
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, HIGH);
 
   digitalWrite(IN3, LOW);
   digitalWrite(IN4, HIGH);
 
   // Крутим до достижения нужного количества импульсов
-  while (((pulseCountRight + pulseCountLeft)/2) < targetPulses) {
+  while (((pulseCountRight + pulseCountLeft)) < targetPulses) {
     Serial.print("Текущий счётчик импульсов: ");
     Serial.println("Левый "+ pulseCountLeft);
     Serial.println("Правый " + pulseCountRight);

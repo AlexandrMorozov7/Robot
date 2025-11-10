@@ -11,7 +11,7 @@ void setup() {
 
   setupMoveForward();
 
-
+  
   setupTurnRight();
   
   setupTurnLeft();
@@ -34,14 +34,14 @@ void loop() {
     // }
 
    
-    moveForwardDistance(0.5);
+    moveForwardDistance(1.9);
 
-//  turnLeft(90);
+    // turnRight(90);
 
 //  moveForwardDistance(2);
 
 
-//  turnLeft(90);
+      // turnLeft(90);
 
 
 //  moveForwardDistance(4);

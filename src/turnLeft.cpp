@@ -1,6 +1,6 @@
 // turnRight.cpp
 #include <Arduino.h>
-#include <turnLeft.h>
+#include <turnRight.h>
 #include <encoderUtils.h>
 // Задаём распиновку L298N
 #define IN1 12
@@ -35,8 +35,8 @@ void setupTurnLeft() {
 
 // Главная функция поворота (вызвать в main.cpp: turnRight(angle);)
 void turnLeft(float angle) {
-  pulseCountLeft = 0;  
-  pulseCountRight = 0;
+  pulseCountRight = 0;  // сбросить счётчик
+  pulseCountLeft = 0;
   unsigned long targetPulses = calculatePulsesAngle(angle);
 
   Serial.print("Поворот на: ");
@@ -44,16 +44,17 @@ void turnLeft(float angle) {
   Serial.print(" градусов, импульсов для прохождения: ");
   Serial.println(targetPulses);
 
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, HIGH);
+  // Запуск: левое колесо вперед, правое назад (разворот на месте)
+  digitalWrite(IN1, HIGH);
+  digitalWrite(IN2, LOW);
 
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
 
   // Крутим до достижения нужного количества импульсов
-  while (((pulseCountLeft + pulseCountRight)/2)  < targetPulses) {
+  while (((pulseCountRight + pulseCountLeft)/2) < targetPulses) {
     Serial.print("Текущий счётчик импульсов: ");
-    Serial.println("Левый " + pulseCountLeft);
+    Serial.println("Левый "+ pulseCountLeft);
     Serial.println("Правый " + pulseCountRight);
     delay(10);
   }

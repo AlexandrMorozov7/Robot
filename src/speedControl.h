@@ -6,6 +6,7 @@ void adjustSpeeds();
 void setTargetPWM(int left, int right);
 void calibrateMotors();
 
+extern int ENA, ENB;
 extern float speedCorrectionFactor;
 
 extern int pwmLeft;

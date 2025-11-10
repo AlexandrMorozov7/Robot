@@ -10,8 +10,7 @@
 #define IN3 27
 #define IN4 26
 
-#define ENA 23
-#define ENB 22
+
 
 
 
@@ -50,8 +49,8 @@ void moveForwardDistance(float distance_m) {
   // Оба мотора вперёд
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, HIGH);
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, HIGH);
   
   unsigned long lastPrint = 0;
   unsigned long avgPulses = 0;
