@@ -1,7 +1,7 @@
 //encoderUtils.cpp
 #include "encoderUtils.h"
 #include <Arduino.h>
-const float WHEEL_DIAMETER = 0.02;
+const float WHEEL_DIAMETER = 0.04;
 const float TRACK_WIDTH = 0.13;
 const int SLOTS = 20;
 volatile unsigned long pulseCountLeft = 0;
@@ -34,5 +34,5 @@ unsigned long calculatePulsesAngle(float angle) {
   float robotCircumference = PI * TRACK_WIDTH;
   float arcLength = robotCircumference * (angle / 360.0);
   float revolutions = arcLength / (PI * WHEEL_DIAMETER);
-  return revolutions * SLOTS;
+  return revolutions * SLOTS * 1.5;
 }

@@ -56,7 +56,7 @@ void moveForwardDistance(float distance_m) {
   unsigned long lastPrint = 0;
   unsigned long avgPulses = 0;
   
-  do {
+  while (avgPulses < targetPulses){
     updateSpeeds();
     adjustSpeeds();
     
@@ -71,8 +71,8 @@ void moveForwardDistance(float distance_m) {
     }
     
     delay(10); // Небольшая задержка для стабильности
-    
-  } while (avgPulses < targetPulses);
+  }
+   
   
   // Плавная остановка
   for (int i = max(pwmLeft, pwmRight); i >= 0; i -= 5) {

@@ -48,8 +48,8 @@ void turnLeft(float angle) {
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
 
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, HIGH);
+  digitalWrite(IN3, HIGH);
+  digitalWrite(IN4, LOW);
 
   // Крутим до достижения нужного количества импульсов
   while (((pulseCountRight + pulseCountLeft)/2) < targetPulses) {
@@ -66,4 +66,6 @@ void turnLeft(float angle) {
   digitalWrite(IN4, LOW);
   delay(500);
   Serial.println("Поворот завершён.");
+
+  delay(1500);
 }

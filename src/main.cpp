@@ -35,20 +35,20 @@ void loop() {
    
     moveForwardDistance(0.5);
 
-//  turnLeft(90);
+    turnLeft(120);
 
-//  moveForwardDistance(2);
-
-
-//  turnLeft(90);
+    moveForwardDistance(0.3);
 
 
-//  moveForwardDistance(4);
+    turnLeft(120);
 
-//  turnRight(90);
 
-//  moveForwardDistance(2);
+    moveForwardDistance(0.5);
 
-//  turnRight(90);
+    turnRight(120);
+
+    moveForwardDistance(0.3);
+
+    turnRight(120);
 
 }

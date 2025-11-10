@@ -66,4 +66,6 @@ void turnRight(float angle) {
   digitalWrite(IN4, LOW);
   delay(500);
   Serial.println("Поворот завершён.");
+
+  delay(1500);
 }
