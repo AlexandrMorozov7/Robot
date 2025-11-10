@@ -10,7 +10,7 @@
 #define IN3 27
 #define IN4 26
 
-#define ENA 23
+#define ENA 25
 #define ENB 22
 
 

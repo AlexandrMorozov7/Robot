@@ -5,10 +5,10 @@
 // Пины PWM
 static int ENA, ENB;
 
-int pwmLeft = 55;
-int pwmRight = 55;
-const int PWM_MIN = 71;
-const int PWM_MAX = 71;
+int pwmLeft = 70;
+int pwmRight = 70;
+const int PWM_MIN = 90;
+const int PWM_MAX = 90;
 
 float speedLeft = 0;
 float speedRight = 0;
@@ -94,9 +94,9 @@ void adjustSpeeds() {
   error *= speedCorrectionFactor;
   
   // PID коэффициенты (требуют настройки)
-  float Kp = 8.0;   // Пропорциональный
+  float Kp = 7;   // Пропорциональный
   float Ki = 0;   // Интегральный  
-  float Kd = 0.8;   // Дифференциальный
+  float Kd = 1.3;   // Дифференциальный
   
   integral += error;
   integral = constrain(integral, -50, 50); // Антивиндовп
