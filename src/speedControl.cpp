@@ -5,10 +5,10 @@
 // Пины PWM
 static int ENA, ENB;
 
-int pwmLeft = 90;
-int pwmRight = 90;
-const int PWM_MIN = 80;
-const int PWM_MAX = 120;
+int pwmLeft = 55;
+int pwmRight = 55;
+const int PWM_MIN = 71;
+const int PWM_MAX = 71;
 
 float speedLeft = 0;
 float speedRight = 0;

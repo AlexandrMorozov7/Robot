@@ -11,14 +11,13 @@ void setup() {
 
   setupMoveForward();
 
-  
+
   setupTurnRight();
   
   setupTurnLeft();
 
   
-calibrateMotors();
-delay(1000);
+
 Serial.begin(115200);
 
   
@@ -34,14 +33,14 @@ void loop() {
     // }
 
    
-    moveForwardDistance(1.9);
+    moveForwardDistance(0.5);
 
-    // turnRight(90);
+//  turnLeft(90);
 
 //  moveForwardDistance(2);
 
 
-      // turnLeft(90);
+//  turnLeft(90);
 
 
 //  moveForwardDistance(4);
