@@ -32,7 +32,7 @@ void loop() {
 
 
     turnLeft(120);
-    
+    delay(4000);
 
 
 }

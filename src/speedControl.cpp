@@ -1,9 +1,17 @@
-#include "speedControl.h"
+#include <speedControl.h>
 #include <Arduino.h>
-#include "encoderUtils.h" // для pulseCountLeft, pulseCountRight
+#include <encoderUtils.h> // для pulseCountLeft, pulseCountRight
+
+
+#define IN1 12
+#define IN2 14
+#define IN3 27
+#define IN4 26
+
 
 // Пины PWM
-static int ENA, ENB;
+ int ENA;
+ int ENB;
 
 int pwmLeft = 70;
 int pwmRight = 70;

@@ -1,84 +1,104 @@
-// turnRight.cpp
+// turnLeft.cpp
 #include <Arduino.h>
 #include <turnLeft.h>
 #include <encoderUtils.h>
 #include <mpuUtils.h>
-
 
 #define IN1 12
 #define IN2 14
 #define IN3 27
 #define IN4 26
 
+// Пины PWM
+#define ENA_PIN 25
+#define ENB_PIN 2
 
+const int TURN_SPEED = 80;        // Медленная скорость для поворота
+const int ACCEL_STEP = 5;         // Шаг изменения скорости
+const int ACCEL_DELAY_MS = 30;    // Задержка между шагами разгона
+const int MIN_TURN_ANGLE = 1.0;   // Минимальный угол, чтобы не зациклиться
 
-// Инициализация пинов моторов и энкодера (вызвать в setup)
+// Вспомогательная функция разности углов с учётом переполнения
+float getDeltaYaw(float start, float current) {
+  float diff = current - start;
+  if (diff > 180) diff -= 360;
+  else if (diff < -180) diff += 360;
+  return diff;
+}
+
 void setupTurnLeft() {
   pinMode(IN1, OUTPUT);
   pinMode(IN2, OUTPUT);
   pinMode(IN3, OUTPUT);
   pinMode(IN4, OUTPUT);
 
+  pinMode(ENA_PIN, OUTPUT);
+  pinMode(ENB_PIN, OUTPUT);
 
+
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+  analogWrite(ENA_PIN, 0);
+  analogWrite(ENB_PIN, 0);
 
 
   Serial.begin(115200);
 }
 
-
-// Главная функция поворота (вызвать в main.cpp: turnRight(angle);)
 void turnLeft(float angle) {
-  pulseCountLeft = 0;  
+  pulseCountLeft = 0;
   pulseCountRight = 0;
 
   float startYaw = getYawAngle();
-  float targetYaw = startYaw + angle;
 
   Serial.print("Поворот на: ");
   Serial.print(angle);
   Serial.print(" градусов. Начальный Yaw: ");
-  Serial.print(startYaw);
-  Serial.print(", целевой Yaw: ");
-  Serial.println(targetYaw);
+  Serial.println(startYaw);
 
-  // Установка направления вращения (левое колесо назад, правое вперёд)
-  digitalWrite(IN1, HIGH);
-  digitalWrite(IN2, LOW);
-  digitalWrite(IN3, HIGH);
-  digitalWrite(IN4, LOW);
+  // Установка направления (левое колесо назад, правое вперёд) — поворот налево
+  digitalWrite(IN1, HIGH);    
+  digitalWrite(IN2, LOW);   
+  digitalWrite(IN3, HIGH);   
+  digitalWrite(IN4, LOW);    
 
+  // Плавный разгон до TURN_SPEED
+  for (int pwm = 0; pwm <= TURN_SPEED; pwm += ACCEL_STEP) {
+    analogWrite(ENA_PIN, pwm);  // Используем правильные пины
+    analogWrite(ENB_PIN, pwm);
+    delay(ACCEL_DELAY_MS);
+  }
+
+  // Поворот с постоянной скоростью
   while (true) {
     float currentYaw = getYawAngle();
+    float delta = getDeltaYaw(startYaw, currentYaw);
 
-    // Вычисляем пройденный угол с учётом переполнения 360 -> 0
-    float passedYaw;
-    if (currentYaw >= startYaw) {
-      passedYaw = currentYaw - startYaw;
-    } else {
-      // Переполнение через 0
-      passedYaw = (360.0 - startYaw) + currentYaw;
-    }
-
-    Serial.print("Current Yaw: ");
-    Serial.print(currentYaw);
-    Serial.print(", Passed: ");
-    Serial.print(passedYaw);
-    Serial.print(", Target: ");
+    Serial.print("Delta Yaw: ");
+    Serial.print(delta);
+    Serial.print(" / Target: ");
     Serial.println(angle);
 
-    if (passedYaw <= angle - 60) {
+    if (delta >= angle - MIN_TURN_ANGLE) {
       break;
     }
     delay(10);
   }
 
-  // Остановка моторов
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, LOW);
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, LOW);
-  delay(500);
-  Serial.println("Поворот завершён.");
+  // Плавное торможение до 0
+  for (int pwm = TURN_SPEED; pwm >= 0; pwm -= ACCEL_STEP) {
+    analogWrite(ENA_PIN, pwm);
+    analogWrite(ENB_PIN, pwm);
+    delay(ACCEL_DELAY_MS);
+  }
 
-  delay(4000);
+  // Полная остановка
+  analogWrite(ENA_PIN, 0);
+  analogWrite(ENB_PIN, 0);
+  delay(200);
+
+  Serial.println("Поворот завершён.");
 }
