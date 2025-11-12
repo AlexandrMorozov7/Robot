@@ -101,4 +101,6 @@ void turnLeft(float angle) {
   delay(200);
 
   Serial.println("Поворот завершён.");
+
+  delay(3000);
 }

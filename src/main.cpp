@@ -30,9 +30,11 @@ Serial.begin(115200);
 
 void loop() {
 
-
-    turnLeft(120);
-    delay(4000);
-
+    moveForwardDistance(0.5);
+    turnLeft(60);
+    moveForwardDistance(0.2);
+    turnLeft(60);
+    moveForwardDistance(0.5);
+    
 
 }
