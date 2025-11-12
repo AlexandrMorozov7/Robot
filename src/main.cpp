@@ -1,5 +1,5 @@
 #include <Arduino.h>
-#include <turnRight.h>
+
 #include <turnLeft.h>
 #include <moveForward.h>
 #include <encoderUtils.h>
@@ -12,8 +12,6 @@ void setup() {
 
   setupMoveForward();
 
-
-  setupTurnRight();
   
   setupTurnLeft();
 
@@ -30,11 +28,12 @@ Serial.begin(115200);
 
 void loop() {
 
-    moveForwardDistance(0.5);
+    moveForwardDistance(0.6);
     turnLeft(60);
-    moveForwardDistance(0.2);
+    moveForwardDistance(0.3);
     turnLeft(60);
-    moveForwardDistance(0.5);
-    
-
+    moveForwardDistance(0.6);
+    turnRight(60);
+    moveForwardDistance(0.3);
+    turnRight(60);
 }

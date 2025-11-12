@@ -102,9 +102,9 @@ void adjustSpeeds() {
   error *= speedCorrectionFactor;
   
   // PID коэффициенты (требуют настройки)
-  float Kp = 7;   // Пропорциональный
+  float Kp = 8;   // Пропорциональный
   float Ki = 0;   // Интегральный  
-  float Kd = 1.3;   // Дифференциальный
+  float Kd = 2;   // Дифференциальный
   
   integral += error;
   integral = constrain(integral, -50, 50); // Антивиндовп

@@ -37,36 +37,36 @@ void setupTurnLeft() {
 
 
 
-  digitalWrite(IN1, LOW);
-  digitalWrite(IN2, LOW);
-  digitalWrite(IN3, LOW);
-  digitalWrite(IN4, LOW);
-  analogWrite(ENA_PIN, 0);
-  analogWrite(ENB_PIN, 0);
 
 
   Serial.begin(115200);
 }
 
-void turnLeft(float angle) {
+void _executeTurn(float targetAngle, bool isLeft) {
   pulseCountLeft = 0;
   pulseCountRight = 0;
 
   float startYaw = getYawAngle();
 
   Serial.print("Поворот на: ");
-  Serial.print(angle);
+  Serial.print(targetAngle);
   Serial.print(" градусов. Начальный Yaw: ");
   Serial.println(startYaw);
 
   // Установка направления (левое колесо назад, правое вперёд) — поворот налево
+  if(isLeft){
   digitalWrite(IN1, HIGH);    
   digitalWrite(IN2, LOW);   
   digitalWrite(IN3, HIGH);   
   digitalWrite(IN4, LOW);    
-
+  }else if(!isLeft){
+      digitalWrite(IN1, LOW);    
+  digitalWrite(IN2, HIGH);   
+  digitalWrite(IN3, LOW);   
+  digitalWrite(IN4, HIGH);    
+  }
   // Плавный разгон до TURN_SPEED
-  for (int pwm = 0; pwm <= TURN_SPEED; pwm += ACCEL_STEP) {
+  for (int pwm = 30; pwm <= TURN_SPEED; pwm += ACCEL_STEP) {
     analogWrite(ENA_PIN, pwm);  // Используем правильные пины
     analogWrite(ENB_PIN, pwm);
     delay(ACCEL_DELAY_MS);
@@ -80,10 +80,18 @@ void turnLeft(float angle) {
     Serial.print("Delta Yaw: ");
     Serial.print(delta);
     Serial.print(" / Target: ");
-    Serial.println(angle);
+    Serial.println(targetAngle);
 
-    if (delta >= angle - MIN_TURN_ANGLE) {
-      break;
+    if (isLeft) {
+      // Для левого поворота: дельта должна быть положительной
+      if (delta >= targetAngle - MIN_TURN_ANGLE) {
+        break;
+      }
+    } else {
+      // Для правого поворота: дельта должна быть отрицательной
+      if (delta <= -targetAngle + MIN_TURN_ANGLE) {
+        break;
+      }
     }
     delay(10);
   }
@@ -100,7 +108,24 @@ void turnLeft(float angle) {
   analogWrite(ENB_PIN, 0);
   delay(200);
 
+
+  digitalWrite(IN1, LOW);
+  digitalWrite(IN2, LOW);
+  digitalWrite(IN3, LOW);
+  digitalWrite(IN4, LOW);
+
+
   Serial.println("Поворот завершён.");
 
+
+
   delay(3000);
+}
+
+void turnLeft(float angle) {
+  _executeTurn(angle, true);
+}
+
+void turnRight(float angle) {
+  _executeTurn(angle, false);
 }

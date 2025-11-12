@@ -2,6 +2,7 @@
 #pragma once
 void setupTurnLeft();
 void turnLeft(float angle);
+void turnRight(float angle);
 extern const int TURN_SPEED;
 
 
