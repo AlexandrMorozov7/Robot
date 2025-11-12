@@ -1,0 +1,10 @@
+#pragma once
+#include <Adafruit_MPU6050.h>
+
+extern Adafruit_MPU6050 mpu;
+extern float yaw;
+extern unsigned long timer;
+
+void setupMPU();
+float getYawAngle();
+void resetYaw();

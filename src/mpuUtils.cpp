@@ -9,7 +9,7 @@ unsigned long timer = 0;
 float yaw = 0;
 
 void setupMPU() {
-  Wire.begin(18, 21); // SDA, SCL для ESP32S
+  Wire.begin(21, 22); // SDA, SCL для ESP32S
   if (!mpu.begin()) {
     Serial.println("MPU6050 connection failed!");
     while (1) delay(10);

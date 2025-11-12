@@ -1,21 +1,14 @@
 // turnRight.cpp
 #include <Arduino.h>
-#include <turnRight.h>
+#include <turnLeft.h>
 #include <encoderUtils.h>
-// Задаём распиновку L298N
+#include <mpuUtils.h>
+
+
 #define IN1 12
 #define IN2 14
 #define IN3 27
 #define IN4 26
-
-// Пин подключения оптопары H2010
-
-
-// Физические параметры — если изменятся, только здесь
-const float WHEEL_DIAMETER = 0.07; // диаметр колеса (метры)
-const float TRACK_WIDTH = 0.13;     // база между колесами (метры)
-const int SLOTS = 20;               // количество прорезей/импульсов на 1 оборот
-
 
 
 
@@ -35,31 +28,51 @@ void setupTurnLeft() {
 
 // Главная функция поворота (вызвать в main.cpp: turnRight(angle);)
 void turnLeft(float angle) {
-  pulseCountRight = 0;  // сбросить счётчик
-  pulseCountLeft = 0;
-  unsigned long targetPulses = calculatePulsesAngle(angle);
+  pulseCountLeft = 0;  
+  pulseCountRight = 0;
+
+  float startYaw = getYawAngle();
+  float targetYaw = startYaw + angle;
 
   Serial.print("Поворот на: ");
   Serial.print(angle);
-  Serial.print(" градусов, импульсов для прохождения: ");
-  Serial.println(targetPulses);
+  Serial.print(" градусов. Начальный Yaw: ");
+  Serial.print(startYaw);
+  Serial.print(", целевой Yaw: ");
+  Serial.println(targetYaw);
 
-  // Запуск: левое колесо вперед, правое назад (разворот на месте)
+  // Установка направления вращения (левое колесо назад, правое вперёд)
   digitalWrite(IN1, HIGH);
   digitalWrite(IN2, LOW);
-
   digitalWrite(IN3, HIGH);
   digitalWrite(IN4, LOW);
 
-  // Крутим до достижения нужного количества импульсов
-  while (((pulseCountRight + pulseCountLeft)/2) < targetPulses) {
-    Serial.print("Текущий счётчик импульсов: ");
-    Serial.println("Левый "+ pulseCountLeft);
-    Serial.println("Правый " + pulseCountRight);
+  while (true) {
+    float currentYaw = getYawAngle();
+
+    // Вычисляем пройденный угол с учётом переполнения 360 -> 0
+    float passedYaw;
+    if (currentYaw >= startYaw) {
+      passedYaw = currentYaw - startYaw;
+    } else {
+      // Переполнение через 0
+      passedYaw = (360.0 - startYaw) + currentYaw;
+    }
+
+    Serial.print("Current Yaw: ");
+    Serial.print(currentYaw);
+    Serial.print(", Passed: ");
+    Serial.print(passedYaw);
+    Serial.print(", Target: ");
+    Serial.println(angle);
+
+    if (passedYaw <= angle - 60) {
+      break;
+    }
     delay(10);
   }
 
-  // Стоп моторы
+  // Остановка моторов
   digitalWrite(IN1, LOW);
   digitalWrite(IN2, LOW);
   digitalWrite(IN3, LOW);
@@ -67,5 +80,5 @@ void turnLeft(float angle) {
   delay(500);
   Serial.println("Поворот завершён.");
 
-  delay(1500);
+  delay(4000);
 }

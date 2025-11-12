@@ -4,6 +4,7 @@
 #include <moveForward.h>
 #include <encoderUtils.h>
 #include <speedControl.h>
+#include <mpuUtils.h>
 
 void setup() {
   setupEncoders();
@@ -16,7 +17,10 @@ void setup() {
   
   setupTurnLeft();
 
-  
+  setupMPU();
+
+  calibrateMotors();
+  delay(1000);
 
 Serial.begin(115200);
 
@@ -25,30 +29,10 @@ Serial.begin(115200);
 }
 
 void loop() {
-    // bool calibrated = false;
-    // if(!calibrated){
-    //   calibrateMotors();delay(1000);
-      
-    //   calibrated = true;
-    // }
-
-   
-    moveForwardDistance(0.5);
-
-    turnLeft(120);
-
-    moveForwardDistance(0.3);
 
 
     turnLeft(120);
+    
 
-
-    moveForwardDistance(0.5);
-
-    turnRight(120);
-
-    moveForwardDistance(0.3);
-
-    turnRight(120);
 
 }

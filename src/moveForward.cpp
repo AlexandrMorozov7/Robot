@@ -11,7 +11,7 @@
 #define IN4 26
 
 #define ENA 25
-#define ENB 22
+#define ENB 2
 
 
 
